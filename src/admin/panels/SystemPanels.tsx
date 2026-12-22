@@ -52,10 +52,10 @@ export function NavigationFooterPanel({ onStatusMessage }: { onStatusMessage: (m
         </div>
         <div className="space-y-2">
           {items.map((it, idx) => (
-            <div key={it.id} className="grid grid-cols-12 gap-2 items-center">
-              <input value={it.label} onChange={(e) => { const n = [...items]; n[idx] = { ...it, label: e.target.value }; setItems(n); }} className="col-span-4 px-2.5 py-1.5 border border-[#292A25]/20 text-sm" />
-              <input value={it.to_path} onChange={(e) => { const n = [...items]; n[idx] = { ...it, to_path: e.target.value }; setItems(n); }} className="col-span-5 px-2.5 py-1.5 border border-[#292A25]/20 text-xs font-mono" />
-              <label className="col-span-3 text-xs flex items-center gap-1.5">
+            <div key={it.id} className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:items-center py-2 sm:py-0 border-b sm:border-b-0 border-[#292A25]/8 last:border-b-0">
+              <input value={it.label} onChange={(e) => { const n = [...items]; n[idx] = { ...it, label: e.target.value }; setItems(n); }} className="sm:col-span-4 px-2.5 py-2 sm:py-1.5 border border-[#292A25]/20 text-sm" />
+              <input value={it.to_path} onChange={(e) => { const n = [...items]; n[idx] = { ...it, to_path: e.target.value }; setItems(n); }} className="sm:col-span-5 px-2.5 py-2 sm:py-1.5 border border-[#292A25]/20 text-xs font-mono" />
+              <label className="sm:col-span-3 text-xs flex items-center gap-1.5 py-1">
                 <input type="checkbox" checked={Boolean(it.visible)} onChange={(e) => { const n = [...items]; n[idx] = { ...it, visible: e.target.checked ? 1 : 0 }; setItems(n); }} /> Visible
               </label>
             </div>
@@ -327,7 +327,7 @@ export function SeoPanel({ onStatusMessage }: { onStatusMessage: (msg: string) =
               </div>
               <input value={selected.seo_title} onChange={(e) => setSelected({ ...selected, seo_title: e.target.value })} placeholder="SEO Title" className="w-full px-3 py-2 border border-[#292A25]/20 text-sm" />
               <textarea rows={2} value={selected.meta_description} onChange={(e) => setSelected({ ...selected, meta_description: e.target.value })} placeholder="Meta Description" className="w-full px-3 py-2 border border-[#292A25]/20 text-sm" />
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <input value={selected.focus_keyword} onChange={(e) => setSelected({ ...selected, focus_keyword: e.target.value })} placeholder="Focus Keyword" className="px-3 py-2 border border-[#292A25]/20 text-sm" />
                 <input value={selected.canonical_url} onChange={(e) => setSelected({ ...selected, canonical_url: e.target.value })} placeholder="Canonical URL" className="px-3 py-2 border border-[#292A25]/20 text-sm" />
               </div>
@@ -398,7 +398,7 @@ export function SeoPanel({ onStatusMessage }: { onStatusMessage: (msg: string) =
 
         <div className="bg-white border border-[#292A25]/12 p-5 space-y-3">
           <h4 className="font-editorial text-xl text-[#101E19]">URL Redirects</h4>
-          <div className="flex gap-2">
+          <div className="flex flex-col sm:flex-row gap-2">
             <input value={rdSource} onChange={(e) => setRdSource(e.target.value)} placeholder="/old-path" className="flex-1 px-2.5 py-2 border border-[#292A25]/20 text-xs" />
             <input value={rdTarget} onChange={(e) => setRdTarget(e.target.value)} placeholder="/new-path" className="flex-1 px-2.5 py-2 border border-[#292A25]/20 text-xs" />
             <button
@@ -647,7 +647,7 @@ export function UsersSecurityPanel({
       {users.length > 0 && (
         <div className="bg-white border border-[#292A25]/12 p-5 space-y-4">
           <h3 className="font-editorial text-2xl text-[#101E19] flex items-center gap-2"><Shield className="w-5 h-5 text-[#C6A66A]" /> Accounts &amp; Roles</h3>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2">
             <input placeholder="Username" value={newUser.username} onChange={(e) => setNewUser({ ...newUser, username: e.target.value })} className="px-3 py-2 border border-[#292A25]/20 text-sm" />
             <input type="password" placeholder="Initial password" value={newUser.password} onChange={(e) => setNewUser({ ...newUser, password: e.target.value })} className="px-3 py-2 border border-[#292A25]/20 text-sm" />
             <select value={newUser.roleId} onChange={(e) => setNewUser({ ...newUser, roleId: e.target.value })} className="px-3 py-2 border border-[#292A25]/20 text-sm bg-white">

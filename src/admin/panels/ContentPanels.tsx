@@ -254,7 +254,7 @@ export function AccommodationPanel({ onStatusMessage }: { onStatusMessage: (msg:
           {editing ? (
             <div className="bg-white border border-[#292A25]/12 p-5 space-y-3">
               <h3 className="font-editorial text-2xl text-[#101E19]">{editing.name}</h3>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <input value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} placeholder="Name" className="px-3 py-2 border border-[#292A25]/20 text-sm" />
                 <input value={editing.starting_rate} onChange={(e) => setEditing({ ...editing, starting_rate: e.target.value })} placeholder="Price / label (e.g. Price on request)" className="px-3 py-2 border border-[#292A25]/20 text-sm" />
                 <input value={editing.occupancy} onChange={(e) => setEditing({ ...editing, occupancy: e.target.value })} placeholder="Occupancy" className="px-3 py-2 border border-[#292A25]/20 text-sm" />
@@ -458,7 +458,7 @@ export function DiningPanel({ onStatusMessage }: { onStatusMessage: (msg: string
                 {venueCats.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
               </select>
               <textarea rows={3} value={editingItem.description} onChange={(e) => setEditingItem({ ...editingItem, description: e.target.value })} placeholder="Description" className="w-full px-3 py-2 border border-[#292A25]/20 text-sm" />
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <input value={editingItem.price ?? ''} onChange={(e) => setEditingItem({ ...editingItem, price: e.target.value })} placeholder="Price (leave blank if unset)" className="px-3 py-2 border border-[#292A25]/20 text-sm" />
                 <select value={editingItem.dietary} onChange={(e) => setEditingItem({ ...editingItem, dietary: e.target.value })} className="px-3 py-2 border border-[#292A25]/20 text-sm bg-white">
                   <option value="veg">Veg</option>
@@ -580,7 +580,7 @@ export function EventsPanel({ onStatusMessage }: { onStatusMessage: (msg: string
             <input value={editing.title} onChange={(e) => setEditing({ ...editing, title: e.target.value })} placeholder="Title" className="w-full px-3 py-2 border border-[#292A25]/20 text-sm" />
             <input value={editing.subtitle} onChange={(e) => setEditing({ ...editing, subtitle: e.target.value })} placeholder="Subtitle" className="w-full px-3 py-2 border border-[#292A25]/20 text-sm" />
             <textarea rows={3} value={editing.description} onChange={(e) => setEditing({ ...editing, description: e.target.value })} placeholder="Description" className="w-full px-3 py-2 border border-[#292A25]/20 text-sm" />
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <input value={editing.cta_label} onChange={(e) => setEditing({ ...editing, cta_label: e.target.value })} placeholder="CTA Label" className="px-3 py-2 border border-[#292A25]/20 text-sm" />
               <input value={editing.cta_link} onChange={(e) => setEditing({ ...editing, cta_link: e.target.value })} placeholder="CTA Link" className="px-3 py-2 border border-[#292A25]/20 text-sm" />
             </div>

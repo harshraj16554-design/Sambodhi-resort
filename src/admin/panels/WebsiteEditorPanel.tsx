@@ -79,6 +79,7 @@ export function WebsiteEditorPanel({ initialPageId, onStatusMessage }: WebsiteEd
   const [showRevisions, setShowRevisions] = useState(false);
 
   const [viewport, setViewport] = useState<'desktop' | 'tablet' | 'mobile'>('desktop');
+  const [mobileTab, setMobileTab] = useState<'edit' | 'preview'>('edit');
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
@@ -265,13 +266,13 @@ export function WebsiteEditorPanel({ initialPageId, onStatusMessage }: WebsiteEd
   };
 
   const previewWidthClass =
-    viewport === 'mobile' ? 'w-[390px]' : viewport === 'tablet' ? 'w-[820px]' : 'w-full';
+    viewport === 'mobile' ? 'w-full max-w-[390px]' : viewport === 'tablet' ? 'w-full max-w-[820px]' : 'w-full';
 
   return (
     <div className="space-y-4">
       {/* Editor Toolbar */}
-      <div className="bg-white border border-[#292A25]/12 p-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-3">
+      <div className="bg-white border border-[#292A25]/12 p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto min-w-0">
           <select
             aria-label="Select page to edit"
             value={selectedPageId}
@@ -279,7 +280,7 @@ export function WebsiteEditorPanel({ initialPageId, onStatusMessage }: WebsiteEd
               if (dirty && !window.confirm('You have unsaved changes. Switch page anyway?')) return;
               setSelectedPageId(e.target.value);
             }}
-            className="px-3 py-2 border border-[#292A25]/20 bg-[#F5F1E8]/60 text-sm font-medium text-[#101E19] focus:outline-none focus:border-[#C6A66A]"
+            className="w-full sm:w-auto max-w-full min-w-0 px-3 py-2 border border-[#292A25]/20 bg-[#F5F1E8]/60 text-sm font-medium text-[#101E19] focus:outline-none focus:border-[#C6A66A]"
           >
             {pages.map((p) => (
               <option key={p.id} value={p.id}>
@@ -372,10 +373,32 @@ export function WebsiteEditorPanel({ initialPageId, onStatusMessage }: WebsiteEd
         </div>
       )}
 
+      {/* Mobile & Tablet Edit / Preview Toggle */}
+      <div className="grid grid-cols-2 border border-[#292A25]/15 bg-white xl:hidden">
+        <button
+          type="button"
+          onClick={() => setMobileTab('edit')}
+          className={`py-2.5 text-xs font-semibold uppercase tracking-[0.16em] cursor-pointer ${
+            mobileTab === 'edit' ? 'bg-[#101E19] text-[#C6A66A]' : 'text-[#292A25]'
+          }`}
+        >
+          Edit Sections
+        </button>
+        <button
+          type="button"
+          onClick={() => setMobileTab('preview')}
+          className={`py-2.5 text-xs font-semibold uppercase tracking-[0.16em] cursor-pointer ${
+            mobileTab === 'preview' ? 'bg-[#101E19] text-[#C6A66A]' : 'text-[#292A25]'
+          }`}
+        >
+          Live Preview
+        </button>
+      </div>
+
       {/* Main Split Editor + Live Preview */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
         {/* Left: Sections & Inspector */}
-        <div className="xl:col-span-5 space-y-4">
+        <div className={`xl:col-span-5 space-y-4 min-w-0 ${mobileTab === 'preview' ? 'hidden xl:block' : 'block'}`}>
           <div className="bg-white border border-[#292A25]/12 p-4">
             <div className="flex items-center justify-between mb-3">
               <h3 className="text-xs uppercase tracking-[0.18em] text-[#344536]">Page Sections</h3>
@@ -465,7 +488,7 @@ export function WebsiteEditorPanel({ initialPageId, onStatusMessage }: WebsiteEd
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <label className="text-[10px] uppercase tracking-[0.16em] text-[#344536]">CTA Label</label>
                   <input
@@ -534,7 +557,7 @@ export function WebsiteEditorPanel({ initialPageId, onStatusMessage }: WebsiteEd
                 />
               </div>
 
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <div className="space-y-1">
                   <label className="text-[10px] uppercase tracking-[0.12em] text-[#344536]">Alignment</label>
                   <select
@@ -574,12 +597,12 @@ export function WebsiteEditorPanel({ initialPageId, onStatusMessage }: WebsiteEd
         </div>
 
         {/* Right: Live Website Preview Frame */}
-        <div className="xl:col-span-7 bg-white border border-[#292A25]/12 flex flex-col">
-          <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#292A25]/10 bg-[#F5F1E8]/60">
+        <div className={`xl:col-span-7 bg-white border border-[#292A25]/12 flex flex-col min-w-0 ${mobileTab === 'edit' ? 'hidden xl:flex' : 'flex'}`}>
+          <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#292A25]/10 bg-[#F5F1E8]/60 gap-2">
             <div className="text-xs text-[#292A25]/70 truncate">
               Live Preview: <strong className="text-[#101E19]">{pageSlug}</strong>
             </div>
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1 shrink-0">
               {([
                 ['desktop', Monitor],
                 ['tablet', Tablet],
@@ -590,7 +613,7 @@ export function WebsiteEditorPanel({ initialPageId, onStatusMessage }: WebsiteEd
                   type="button"
                   onClick={() => setViewport(mode)}
                   aria-label={`${mode} preview`}
-                  className={`p-1.5 cursor-pointer ${
+                  className={`p-1.5 min-w-[32px] min-h-[32px] inline-flex items-center justify-center cursor-pointer ${
                     viewport === mode ? 'bg-[#101E19] text-[#C6A66A]' : 'text-[#292A25]/60 hover:text-[#101E19]'
                   }`}
                 >
@@ -599,12 +622,12 @@ export function WebsiteEditorPanel({ initialPageId, onStatusMessage }: WebsiteEd
               ))}
             </div>
           </div>
-          <div className="bg-[#e8e3d9] p-3 flex justify-center overflow-x-auto min-h-[620px]">
+          <div className="bg-[#e8e3d9] p-2 sm:p-3 flex justify-center overflow-x-auto min-h-[500px] sm:min-h-[620px]">
             <iframe
               key={`${pageSlug}-${previewKey}`}
               title="Live website preview"
               src={pageSlug}
-              className={`${previewWidthClass} h-[620px] bg-white border border-[#292A25]/15 shadow-lg transition-all duration-300`}
+              className={`${previewWidthClass} h-[500px] sm:h-[620px] bg-white border border-[#292A25]/15 shadow-lg transition-all duration-300`}
             />
           </div>
         </div>

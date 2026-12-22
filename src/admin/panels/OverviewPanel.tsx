@@ -150,7 +150,7 @@ export function OverviewPanel({ onNavigate }: OverviewPanelProps) {
       {/* Quick Actions */}
       <div className="bg-white border border-[#292A25]/12 p-6">
         <h3 className="font-editorial text-2xl text-[#101E19] mb-4">Quick Actions</h3>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3">
           {quickActions.map((qa) => {
             const Icon = qa.icon;
             return (
@@ -158,10 +158,10 @@ export function OverviewPanel({ onNavigate }: OverviewPanelProps) {
                 key={qa.label}
                 type="button"
                 onClick={qa.onClick}
-                className="flex items-center gap-2.5 px-3.5 py-3 border border-[#292A25]/12 bg-[#F5F1E8]/60 hover:bg-[#101E19] hover:text-[#F5F1E8] hover:border-[#101E19] text-xs font-medium transition-colors cursor-pointer text-left"
+                className="flex items-center gap-2.5 px-3.5 py-3 min-h-[44px] border border-[#292A25]/12 bg-[#F5F1E8]/60 hover:bg-[#101E19] hover:text-[#F5F1E8] hover:border-[#101E19] text-xs font-medium transition-colors cursor-pointer text-left"
               >
                 <Icon className="w-4 h-4 text-[#C6A66A] shrink-0" />
-                <span className="truncate">{qa.label}</span>
+                <span className="leading-snug">{qa.label}</span>
               </button>
             );
           })}

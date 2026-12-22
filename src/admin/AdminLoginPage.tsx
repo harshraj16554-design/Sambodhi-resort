@@ -144,10 +144,10 @@ export function AdminLoginPage({ onAuthenticated }: AdminLoginPageProps) {
   }
 
   return (
-    <div className="min-h-screen bg-[#101E19] text-[#F5F1E8] flex flex-col items-center justify-center px-4 py-12 relative overflow-hidden">
+    <div className="min-h-screen min-h-dvh bg-[#101E19] text-[#F5F1E8] flex flex-col items-center justify-center px-3 sm:px-4 py-8 sm:py-12 relative overflow-hidden">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(198,166,106,0.14),transparent_45%),radial-gradient(circle_at_bottom_left,rgba(52,69,54,0.35),transparent_50%)]" />
 
-      <div className="relative z-10 w-full max-w-md bg-[#172B22] border border-[#C6A66A]/35 p-8 sm:p-10 shadow-2xl">
+      <div className="relative z-10 w-full max-w-md bg-[#172B22] border border-[#C6A66A]/35 p-6 sm:p-10 shadow-2xl">
         <div className="flex flex-col items-center text-center mb-8">
           <div className="bg-white px-3.5 py-2 border border-[#C6A66A]/45 mb-5">
             <img src={OFFICIAL_LOGO_PATH} alt="Sambodhi Retreat" className="h-10 w-auto object-contain" />

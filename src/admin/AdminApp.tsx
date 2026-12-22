@@ -162,7 +162,7 @@ export function AdminApp() {
     : SIDEBAR_ITEMS;
 
   return (
-    <div className="min-h-screen bg-[#F5F1E8] text-[#292A25] flex">
+    <div className="min-h-screen min-h-dvh bg-[#F5F1E8] text-[#292A25] flex overflow-x-clip">
       {/* Mobile Overlay */}
       {sidebarOpen && (
         <div
@@ -173,7 +173,7 @@ export function AdminApp() {
 
       {/* Left Sidebar */}
       <aside
-        className={`fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-[#101E19] text-[#F5F1E8] flex flex-col border-r border-[#C6A66A]/25 transition-transform duration-200 ${
+        className={`fixed lg:sticky top-0 left-0 z-50 h-screen h-dvh w-72 max-w-[85vw] lg:w-64 bg-[#101E19] text-[#F5F1E8] flex flex-col border-r border-[#C6A66A]/25 transition-transform duration-200 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
@@ -191,10 +191,24 @@ export function AdminApp() {
             type="button"
             onClick={() => setSidebarOpen(false)}
             aria-label="Close sidebar"
-            className="lg:hidden p-1 text-[#D9D0BD]"
+            className="lg:hidden inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-[#D9D0BD]"
           >
             <X className="w-5 h-5" />
           </button>
+        </div>
+
+        {/* Mobile/Tablet Quick Find */}
+        <div className="p-2.5 border-b border-[#C6A66A]/15 md:hidden">
+          <div className="relative">
+            <Search className="w-3.5 h-3.5 text-[#D9D0BD]/60 absolute left-2.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              placeholder="Find section…"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-8 pr-3 py-2 bg-[#172B22] border border-[#C6A66A]/25 text-xs text-[#F5F1E8] placeholder:text-[#D9D0BD]/50 focus:outline-none focus:border-[#C6A66A]"
+            />
+          </div>
         </div>
 
         <nav className="flex-1 overflow-y-auto py-3 px-2 space-y-0.5">
@@ -241,13 +255,13 @@ export function AdminApp() {
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Top Bar */}
-        <header className="sticky top-0 z-30 bg-white border-b border-[#292A25]/12 px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
+        <header className="sticky top-0 z-30 bg-white border-b border-[#292A25]/12 px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open menu"
-              className="lg:hidden p-1.5 border border-[#292A25]/20 text-[#101E19]"
+              className="lg:hidden inline-flex items-center justify-center min-w-[40px] min-h-[40px] border border-[#292A25]/20 text-[#101E19] shrink-0"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -255,13 +269,13 @@ export function AdminApp() {
               <p className="text-[10px] uppercase tracking-[0.2em] text-[#344536] hidden sm:block">
                 Sambodhi Retreat Website Manager
               </p>
-              <h1 className="font-editorial text-2xl sm:text-3xl text-[#101E19] leading-none truncate">
+              <h1 className="font-editorial text-xl sm:text-3xl text-[#101E19] leading-none truncate">
                 {activeMeta?.label || 'Dashboard'}
               </h1>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <div className="relative hidden md:block">
               <Search className="w-3.5 h-3.5 text-[#292A25]/45 absolute left-2.5 top-1/2 -translate-y-1/2" />
               <input
@@ -277,7 +291,7 @@ export function AdminApp() {
               type="button"
               onClick={() => handleNavigate('enquiries')}
               aria-label="Enquiry notifications"
-              className="relative p-2 border border-[#292A25]/15 text-[#101E19] hover:border-[#C6A66A] cursor-pointer"
+              className="relative inline-flex items-center justify-center min-w-[40px] min-h-[40px] border border-[#292A25]/15 text-[#101E19] hover:border-[#C6A66A] cursor-pointer"
             >
               <Bell className="w-4 h-4" />
               {newEnquiryCount > 0 && (
@@ -291,10 +305,12 @@ export function AdminApp() {
               href="/"
               target="_blank"
               rel="noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 border border-[#172B22]/30 text-[#172B22] text-xs hover:bg-[#172B22]/5"
+              aria-label="Preview Website"
+              title="Preview Website"
+              className="inline-flex items-center justify-center gap-1.5 min-w-[40px] min-h-[40px] px-2.5 sm:px-3 border border-[#172B22]/30 text-[#172B22] text-xs hover:bg-[#172B22]/5"
             >
-              <ExternalLink className="w-3.5 h-3.5" />
-              <span>Preview Website</span>
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden sm:inline">Preview Website</span>
             </a>
 
             <div className="hidden sm:flex items-center gap-2 pl-2 border-l border-[#292A25]/15">
@@ -326,9 +342,9 @@ export function AdminApp() {
           {(active === 'editor' || active === 'homepage') && (
             <WebsiteEditorPanel initialPageId={editorPageId} onStatusMessage={showStatus} />
           )}
-          {active === 'pages' && <PagesPanel onEditPage={(id) => handleNavigate('editor', id)} />}
-          {active === 'about' && <PagesPanel filterCategory="About" onEditPage={(id) => handleNavigate('editor', id)} />}
-          {active === 'experiences' && <PagesPanel filterCategory="Experiences" onEditPage={(id) => handleNavigate('editor', id)} />}
+          {active === 'pages' && <PagesPanel onEditPage={(id) => handleNavigate('editor', id)} onStatusMessage={showStatus} />}
+          {active === 'about' && <PagesPanel filterCategory="About" onEditPage={(id) => handleNavigate('editor', id)} onStatusMessage={showStatus} />}
+          {active === 'experiences' && <PagesPanel filterCategory="Experiences" onEditPage={(id) => handleNavigate('editor', id)} onStatusMessage={showStatus} />}
           {active === 'accommodation' && <AccommodationPanel onStatusMessage={showStatus} />}
           {active === 'dining' && <DiningPanel onStatusMessage={showStatus} />}
           {active === 'events' && <EventsPanel onStatusMessage={showStatus} />}

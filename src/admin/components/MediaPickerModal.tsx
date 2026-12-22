@@ -69,18 +69,18 @@ export function MediaPickerModal({ open, onClose, onSelect, defaultCategory = 'A
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-[#101E19]/75 backdrop-blur-sm">
-      <div className="w-full max-w-5xl max-h-[88vh] flex flex-col bg-[#F5F1E8] border border-[#C6A66A]/45 shadow-2xl">
-        <div className="flex items-center justify-between px-6 py-4 bg-[#101E19] text-[#F5F1E8] border-b border-[#C6A66A]/30">
-          <div>
+    <div className="fixed inset-0 z-[90] flex items-center justify-center p-2 sm:p-4 bg-[#101E19]/75 backdrop-blur-sm">
+      <div className="w-full max-w-5xl max-h-[92dvh] flex flex-col bg-[#F5F1E8] border border-[#C6A66A]/45 shadow-2xl">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 bg-[#101E19] text-[#F5F1E8] border-b border-[#C6A66A]/30">
+          <div className="min-w-0">
             <p className="text-[10px] uppercase tracking-[0.22em] text-[#C6A66A]">Media Library</p>
-            <h2 className="font-editorial text-2xl">Select or Upload Photograph</h2>
+            <h2 className="font-editorial text-xl sm:text-2xl truncate">Select or Upload Photograph</h2>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close media picker"
-            className="p-2 text-[#D9D0BD] hover:text-[#C6A66A] cursor-pointer"
+            className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-[#D9D0BD] hover:text-[#C6A66A] cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -130,13 +130,13 @@ export function MediaPickerModal({ open, onClose, onSelect, defaultCategory = 'A
 
         {error && <p className="px-6 py-2 bg-red-50 text-red-700 text-xs">{error}</p>}
 
-        <div className="flex-1 overflow-y-auto p-6">
+        <div className="flex-1 overflow-y-auto p-3.5 sm:p-6">
           {loading ? (
             <p className="text-sm text-[#292A25]/60">Loading photographs…</p>
           ) : items.length === 0 ? (
             <p className="text-sm text-[#292A25]/60">No photographs match your filter.</p>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-4">
               {items.map((item) => (
                 <button
                   key={item.id}

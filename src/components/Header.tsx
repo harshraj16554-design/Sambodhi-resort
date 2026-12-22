@@ -230,7 +230,7 @@ export function Header({ onOpenBooking }: HeaderProps) {
           </nav>
 
           {/* RIGHT: Admin Panel + BOOK YOUR STAY CTA + Mobile Trigger */}
-          <div className="flex items-center gap-2 xl:gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 xl:gap-3 shrink-0">
             <button
               type="button"
               onMouseEnter={closeImmediately}
@@ -238,7 +238,7 @@ export function Header({ onOpenBooking }: HeaderProps) {
                 closeImmediately();
                 onOpenBooking();
               }}
-              className="hidden sm:inline-flex items-center justify-center px-3.5 xl:px-5 py-2.5 text-[11px] font-semibold tracking-[0.14em] xl:tracking-[0.16em] uppercase bg-[#C6A66A] text-[#101E19] hover:bg-[#d5b982] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5F1E8]"
+              className="hidden sm:inline-flex items-center justify-center px-3.5 xl:px-5 py-2.5 min-h-[40px] text-[11px] font-semibold tracking-[0.14em] xl:tracking-[0.16em] uppercase bg-[#C6A66A] text-[#101E19] hover:bg-[#d5b982] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5F1E8]"
             >
               Book Your Stay
             </button>
@@ -249,9 +249,9 @@ export function Header({ onOpenBooking }: HeaderProps) {
               onClick={closeImmediately}
               aria-label="Admin Panel"
               title="Admin Panel"
-              className="hidden sm:inline-flex items-center justify-center gap-1.5 px-3 xl:px-4 py-2.5 text-[11px] font-medium tracking-[0.14em] uppercase border border-[#C6A66A]/65 text-[#F5F1E8] hover:bg-[#C6A66A]/15 hover:text-[#C6A66A] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A66A]"
+              className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 xl:px-4 py-2 min-h-[40px] text-[10px] sm:text-[11px] font-medium tracking-[0.12em] sm:tracking-[0.14em] uppercase border border-[#C6A66A]/65 text-[#F5F1E8] bg-[#101E19]/40 sm:bg-transparent hover:bg-[#C6A66A]/15 hover:text-[#C6A66A] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A66A]"
             >
-              <Shield className="w-3.5 h-3.5 text-[#C6A66A]" />
+              <Shield className="w-3.5 h-3.5 text-[#C6A66A] shrink-0" />
               <span className="xl:hidden">Admin</span>
               <span className="hidden xl:inline">Admin Panel</span>
             </Link>
@@ -261,7 +261,7 @@ export function Header({ onOpenBooking }: HeaderProps) {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
-              className="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-[#F4F0E7] hover:text-[#C5A46D] transition-colors cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center min-w-[40px] min-h-[40px] text-[#F4F0E7] hover:text-[#C5A46D] transition-colors cursor-pointer"
             >
               {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
