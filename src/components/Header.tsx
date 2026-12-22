@@ -229,7 +229,7 @@ export function Header({ onOpenBooking }: HeaderProps) {
             })}
           </nav>
 
-          {/* RIGHT: Admin Panel + BOOK YOUR STAY CTA + Mobile Trigger */}
+          {/* RIGHT: Booking CTA, mobile menu and admin entry */}
           <div className="flex items-center gap-1.5 sm:gap-2 xl:gap-3 shrink-0">
             <button
               type="button"
@@ -243,19 +243,6 @@ export function Header({ onOpenBooking }: HeaderProps) {
               Book Your Stay
             </button>
 
-            <Link
-              to="/admin"
-              onMouseEnter={closeImmediately}
-              onClick={closeImmediately}
-              aria-label="Admin Panel"
-              title="Admin Panel"
-              className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 xl:px-4 py-2 min-h-[40px] text-[10px] sm:text-[11px] font-medium tracking-[0.12em] sm:tracking-[0.14em] uppercase border border-[#C6A66A]/65 text-[#F5F1E8] bg-[#101E19]/40 sm:bg-transparent hover:bg-[#C6A66A]/15 hover:text-[#C6A66A] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A66A]"
-            >
-              <Shield className="w-3.5 h-3.5 text-[#C6A66A] shrink-0" />
-              <span className="xl:hidden">Admin</span>
-              <span className="hidden xl:inline">Admin Panel</span>
-            </Link>
-
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
@@ -265,6 +252,19 @@ export function Header({ onOpenBooking }: HeaderProps) {
             >
               {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
+
+            <Link
+              to="/admin"
+              onMouseEnter={closeImmediately}
+              onClick={closeImmediately}
+              aria-label="Admin Panel"
+              title="Admin Panel"
+              className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 xl:px-4 py-2 min-h-[44px] text-[10px] sm:text-[11px] font-medium tracking-[0.12em] sm:tracking-[0.14em] uppercase border border-[#C6A66A] bg-[#101E19] text-[#F5F1E8] hover:bg-[#C6A66A] hover:text-[#101E19] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A66A]"
+            >
+              <Shield aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
+              <span className="xl:hidden">Admin</span>
+              <span className="hidden xl:inline">Admin Panel</span>
+            </Link>
           </div>
         </div>
       </header>
@@ -396,14 +396,6 @@ export function Header({ onOpenBooking }: HeaderProps) {
               >
                 Book Your Stay
               </button>
-              <Link
-                to="/admin"
-                onClick={() => setMobileOpen(false)}
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-6 text-xs font-medium tracking-[0.18em] uppercase border border-[#C5A46D]/60 text-[#F4F0E7] hover:bg-[#C5A46D]/15 hover:text-[#C5A46D] transition-colors"
-              >
-                <Shield className="w-3.5 h-3.5 text-[#C5A46D]" />
-                <span>Admin Panel</span>
-              </Link>
               <p className="text-[11px] text-[#E7DFD0]/70 text-center">
                 Uttrayan NH-2, Jealgora, Govindpur, Dhanbad · 8298314705
               </p>
