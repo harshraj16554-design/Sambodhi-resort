@@ -1,0 +1,6 @@
+{
+  "name": "Sambodhi Retreat",
+  "description": "A contemporary nature-inspired luxury resort in Dhanbad, Jharkhand and Bodhgaya, Bihar offering distinctive cottages, dining, and celebration venues.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
