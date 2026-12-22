@@ -1,14 +1,8 @@
 import express from 'express';
 import fs from 'fs';
 import path from 'path';
-import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
-import { db, DATA_DIR, IMAGES_UPLOAD_DIR, VIDEOS_UPLOAD_DIR, nowIso, safeJsonParse } from './server/db.ts';
-import { ensureEnvAdminSeed } from './server/auth.ts';
-import { seedDatabaseIfEmpty } from './server/seed.ts';
-import { adminRouter } from './server/adminRoutes.ts';
-import { publicCmsRouter } from './server/publicCmsRoutes.ts';
 
 dotenv.config();
 
@@ -16,11 +10,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
+const DATA_DIR = path.resolve(__dirname, 'data');
 const ENQUIRIES_FILE = path.join(DATA_DIR, 'enquiries.json');
-
-// Initialize database schema, default Sambodhi Retreat content, and optional env admin seed
-seedDatabaseIfEmpty();
-ensureEnvAdminSeed();
 
 interface StoredEnquiry {
   id: string;
@@ -34,32 +25,6 @@ const memoryEnquiries: StoredEnquiry[] = [];
 
 function persistEnquiry(entry: StoredEnquiry): void {
   memoryEnquiries.push(entry);
-
-  // Persist into relational SQLite CMS enquiries table
-  try {
-    const p = entry.payload;
-    db.prepare(
-      `INSERT OR IGNORE INTO enquiries (
-        id, reference_id, type, name, company_name, phone, email, subject, message,
-        details_json, status, internal_notes, created_at, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'New', '', ?, ?)`
-    ).run(
-      crypto.randomUUID(),
-      entry.id,
-      entry.type,
-      String(p.guestName || p.name || ''),
-      String(p.companyName || ''),
-      String(p.phone || ''),
-      String(p.email || ''),
-      String(p.subject || p.eventType || p.accommodationPreference || (entry.type === 'newsletter' ? 'Newsletter subscription' : '')),
-      String(p.message || p.requirements || p.notes || ''),
-      JSON.stringify(p),
-      entry.createdAt,
-      entry.createdAt
-    );
-  } catch {
-    // Continue to JSON fallback below
-  }
 
   try {
     if (!fs.existsSync(DATA_DIR)) {
@@ -127,22 +92,18 @@ function makeReference(prefix: string): string {
 async function createServer() {
   const app = express();
   app.set('trust proxy', 1);
-  app.use(express.json({ limit: '5mb' }));
+  app.use(express.json({ limit: '1mb' }));
 
-  // Lightweight security, indexing & caching headers
+  // Lightweight security & caching headers
   app.use((req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
 
     const p = req.path;
-    if (p.startsWith('/admin') || p.startsWith('/api/admin')) {
-      res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
-      res.setHeader('Cache-Control', 'no-store');
-    } else if (
+    if (
       p.startsWith('/src/assets/images/') ||
       p.startsWith('/assets/videos/') ||
-      p.startsWith('/assets/aistudio/') ||
-      p.startsWith('/uploads/')
+      p.startsWith('/assets/aistudio/')
     ) {
       res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
     } else if (p.startsWith('/assets/') && /\.[a-f0-9]{8,}\./i.test(p)) {
@@ -151,40 +112,8 @@ async function createServer() {
     next();
   });
 
-  // Safe uploaded media static delivery (no directory listing, dotfiles denied, strict 404 on missing files)
-  app.use('/uploads/images', express.static(IMAGES_UPLOAD_DIR, { dotfiles: 'deny', index: false }));
-  app.use('/uploads/videos', express.static(VIDEOS_UPLOAD_DIR, { dotfiles: 'deny', index: false }));
-  app.use('/uploads', (_req, res) => {
-    res.status(404).type('text/plain').send('Not found');
-  });
-
-  // CMS & Admin APIs
-  app.use('/api/public/cms', publicCmsRouter);
-  app.use('/api/admin', adminRouter);
-
   app.get('/api/health', (_req, res) => {
-    res.json({ ok: true, service: 'sambodhi-retreat', timestamp: nowIso() });
-  });
-
-  // Return JSON 404 for unknown API paths
-  app.use('/api', (_req, res) => {
-    res.status(404).json({ error: 'API endpoint not found.' });
-  });
-
-  // Active CMS redirects for public paths
-  app.use((req, res, next) => {
-    if (req.method !== 'GET' || req.path.startsWith('/api/') || req.path.startsWith('/admin') || req.path.startsWith('/assets/') || req.path.startsWith('/src/') || req.path.startsWith('/uploads/')) {
-      next();
-      return;
-    }
-    const row = db
-      .prepare('SELECT target_path, status_code FROM redirects WHERE source_path = ? AND active = 1')
-      .get(req.path) as { target_path: string; status_code: number } | undefined;
-    if (row) {
-      res.redirect(row.status_code === 302 ? 302 : 301, row.target_path);
-      return;
-    }
-    next();
+    res.json({ ok: true, service: 'sambodhi-retreat', timestamp: new Date().toISOString() });
   });
 
   app.post('/api/enquiries/booking', async (req, res) => {
@@ -392,37 +321,9 @@ async function createServer() {
     });
   });
 
-  app.get('/robots.txt', (req, res) => {
-    const baseUrl = (process.env.APP_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
-    const row = db.prepare("SELECT value_json FROM site_settings WHERE key = 'robots_txt'").get() as { value_json: string } | undefined;
-    let body = row ? safeJsonParse<{ content: string }>(row.value_json, { content: '' }).content.trim() : '';
-    if (!body) body = 'User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/admin';
-    if (!body.includes('Disallow: /admin')) body += '\nDisallow: /admin';
-    if (!body.includes('Sitemap:')) body += `\nSitemap: ${baseUrl}/sitemap.xml`;
-    res.type('text/plain').send(`${body}\n`);
-  });
-
-  app.get('/sitemap.xml', (req, res) => {
-    const baseUrl = (process.env.APP_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
-    const rows = db
-      .prepare(
-        `SELECT p.slug FROM pages p
-         LEFT JOIN seo_metadata s ON s.page_slug = p.slug
-         WHERE p.status = 'published' AND p.slug NOT LIKE '/admin%' AND COALESCE(s.robots_index, 1) = 1
-         ORDER BY p.slug ASC`
-      )
-      .all() as Array<{ slug: string }>;
-
-    const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    const urls = rows
-      .map(
-        (r) => `  <url>\n    <loc>${esc(baseUrl + r.slug)}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>${r.slug === '/' ? '1.0' : '0.8'}</priority>\n  </url>`
-      )
-      .join('\n');
-
-    res
-      .type('application/xml')
-      .send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`);
+  // Return JSON 404 for unknown API paths
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'API endpoint not found.' });
   });
 
   if (process.env.NODE_ENV !== 'production') {
@@ -441,7 +342,7 @@ async function createServer() {
     });
   }
 
-  // Clean JSON error handler for malformed payloads / middleware errors (prevents HTML stack traces in logs)
+  // Clean JSON error handler for malformed payloads / middleware errors
   app.use((err: unknown, req: express.Request, res: express.Response, next: express.NextFunction) => {
     if (res.headersSent) {
       next(err);

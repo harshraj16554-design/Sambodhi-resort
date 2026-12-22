@@ -1,7 +1,6 @@
 import { ComponentType, Suspense, lazy, useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { ACCOMMODATIONS } from '../data/resortData';
-import { usePublicCms } from '../context/PublicCmsContext';
 import { HomePage } from '../pages/HomePage';
 
 function lazyWithRetry<T extends ComponentType<any>>(
@@ -494,38 +493,24 @@ function buildRouteJsonLd(
 
 export function RouteEffects() {
   const { pathname, hash } = useLocation();
-  const cms = usePublicCms();
 
   useEffect(() => {
-    const baseMeta = resolveRouteMeta(pathname);
+    const meta = resolveRouteMeta(pathname);
     const normalized = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
-    const seoOverride = cms?.seo?.find((s) => s.page_slug === normalized);
-    const meta: ResolvedRouteMeta = seoOverride
-      ? {
-          title: seoOverride.seo_title || baseMeta.title,
-          description: seoOverride.meta_description || baseMeta.description,
-          isNotFound: baseMeta.isNotFound,
-        }
-      : baseMeta;
-
     const origin = window.location.origin;
-    const canonicalUrl = seoOverride?.canonical_url?.startsWith('http')
-      ? seoOverride.canonical_url
-      : `${origin}${seoOverride?.canonical_url || normalized}`;
-    const ogImagePath = seoOverride?.og_image || DEFAULT_OG_IMAGE;
-    const ogImageUrl = ogImagePath.startsWith('http') ? ogImagePath : `${origin}${ogImagePath}`;
-    const shouldNoIndex = meta.isNotFound || (seoOverride ? !seoOverride.robots_index : false);
+    const canonicalUrl = `${origin}${normalized}`;
+    const ogImageUrl = `${origin}${DEFAULT_OG_IMAGE}`;
 
     document.title = meta.title;
     upsertMeta('name', 'description', meta.description);
-    upsertMeta('name', 'robots', shouldNoIndex ? 'noindex, nofollow' : 'index, follow');
+    upsertMeta('name', 'robots', meta.isNotFound ? 'noindex, nofollow' : 'index, follow');
     upsertCanonical(canonicalUrl);
-    upsertMeta('property', 'og:title', seoOverride?.og_title || meta.title);
-    upsertMeta('property', 'og:description', seoOverride?.og_description || meta.description);
+    upsertMeta('property', 'og:title', meta.title);
+    upsertMeta('property', 'og:description', meta.description);
     upsertMeta('property', 'og:url', canonicalUrl);
     upsertMeta('property', 'og:image', ogImageUrl);
-    upsertMeta('name', 'twitter:title', seoOverride?.og_title || meta.title);
-    upsertMeta('name', 'twitter:description', seoOverride?.og_description || meta.description);
+    upsertMeta('name', 'twitter:title', meta.title);
+    upsertMeta('name', 'twitter:description', meta.description);
     upsertMeta('name', 'twitter:image', ogImageUrl);
 
     const existingSchema = document.getElementById('route-schema');
@@ -561,7 +546,7 @@ export function RouteEffects() {
     } else {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
-  }, [pathname, hash, cms?.seo]);
+  }, [pathname, hash]);
 
   return null;
 }

@@ -3,24 +3,20 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, CheckCircle2, Mail, MapPin, Phone } from 'lucide-react';
 import { OFFICIAL_LOGO_PATH } from '../data/mediaRegistry';
 import { VERIFIED_CONTACT } from '../data/resortData';
-import { usePublicCms } from '../context/PublicCmsContext';
 
 interface FooterProps {
   onOpenBooking?: (preselectedRoom?: string) => void;
 }
 
 export function Footer({ onOpenBooking }: FooterProps) {
-  const cms = usePublicCms();
-  const liveAddress = cms?.siteSettings?.contact?.address || cms?.footer?.address || VERIFIED_CONTACT.dhanbad.address;
-  const livePhone = cms?.siteSettings?.contact?.phone || cms?.footer?.phone || VERIFIED_CONTACT.dhanbad.phone;
-  const livePhoneHref = cms?.siteSettings?.contact?.phoneHref || VERIFIED_CONTACT.dhanbad.phoneHref;
-  const liveEmail = cms?.siteSettings?.contact?.email || cms?.footer?.email || VERIFIED_CONTACT.dhanbad.email;
-  const liveEmailHref = liveEmail ? `mailto:${liveEmail}` : VERIFIED_CONTACT.dhanbad.emailHref;
+  const liveAddress = VERIFIED_CONTACT.dhanbad.address;
+  const livePhone = VERIFIED_CONTACT.dhanbad.phone;
+  const livePhoneHref = VERIFIED_CONTACT.dhanbad.phoneHref;
+  const liveEmail = VERIFIED_CONTACT.dhanbad.email;
+  const liveEmailHref = VERIFIED_CONTACT.dhanbad.emailHref;
   const liveTagline =
-    cms?.footer?.tagline ||
     'Where tranquil nature, timeless Indian warmth, and bespoke architecture convene across Dhanbad and Bodhgaya.';
-  const liveCopyright =
-    cms?.footer?.copyright_text || `© ${new Date().getFullYear()} Sambodhi Retreat. All rights reserved.`;
+  const liveCopyright = `© ${new Date().getFullYear()} Sambodhi Retreat. All rights reserved.`;
 
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [honeypot, setHoneypot] = useState('');
