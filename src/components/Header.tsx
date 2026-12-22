@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronDown, Menu, Minus, Plus, X } from 'lucide-react';
+import { ChevronDown, Menu, Minus, Plus, Shield, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { OFFICIAL_LOGO_PATH } from '../data/mediaRegistry';
 import { MEGA_MENU_CATEGORIES, MEGA_MENU_ORDER, type MegaMenuKey } from '../data/megaMenuData';
@@ -169,7 +169,7 @@ export function Header({ onOpenBooking }: HeaderProps) {
           {/* CENTER: 8-Item Hover-Activated Desktop Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-3 xl:gap-6 text-[11px] xl:text-xs font-medium tracking-[0.15em] xl:tracking-[0.17em] uppercase text-[#F5F1E8]"
+            className="hidden lg:flex items-center gap-2.5 xl:gap-5 2xl:gap-6 text-[10.5px] xl:text-xs font-medium tracking-[0.11em] xl:tracking-[0.15em] uppercase text-[#F5F1E8]"
           >
             <Link
               to="/"
@@ -229,8 +229,8 @@ export function Header({ onOpenBooking }: HeaderProps) {
             })}
           </nav>
 
-          {/* RIGHT: BOOK YOUR STAY CTA + Mobile Trigger */}
-          <div className="flex items-center gap-3 shrink-0">
+          {/* RIGHT: Admin Panel + BOOK YOUR STAY CTA + Mobile Trigger */}
+          <div className="flex items-center gap-2 xl:gap-3 shrink-0">
             <button
               type="button"
               onMouseEnter={closeImmediately}
@@ -238,10 +238,23 @@ export function Header({ onOpenBooking }: HeaderProps) {
                 closeImmediately();
                 onOpenBooking();
               }}
-              className="hidden sm:inline-flex items-center justify-center px-4 xl:px-5 py-2.5 text-[11px] font-semibold tracking-[0.16em] uppercase bg-[#C6A66A] text-[#101E19] hover:bg-[#d5b982] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5F1E8]"
+              className="hidden sm:inline-flex items-center justify-center px-3.5 xl:px-5 py-2.5 text-[11px] font-semibold tracking-[0.14em] xl:tracking-[0.16em] uppercase bg-[#C6A66A] text-[#101E19] hover:bg-[#d5b982] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5F1E8]"
             >
               Book Your Stay
             </button>
+
+            <Link
+              to="/admin"
+              onMouseEnter={closeImmediately}
+              onClick={closeImmediately}
+              aria-label="Admin Panel"
+              title="Admin Panel"
+              className="hidden sm:inline-flex items-center justify-center gap-1.5 px-3 xl:px-4 py-2.5 text-[11px] font-medium tracking-[0.14em] uppercase border border-[#C6A66A]/65 text-[#F5F1E8] hover:bg-[#C6A66A]/15 hover:text-[#C6A66A] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A66A]"
+            >
+              <Shield className="w-3.5 h-3.5 text-[#C6A66A]" />
+              <span className="xl:hidden">Admin</span>
+              <span className="hidden xl:inline">Admin Panel</span>
+            </Link>
 
             <button
               type="button"
@@ -383,6 +396,14 @@ export function Header({ onOpenBooking }: HeaderProps) {
               >
                 Book Your Stay
               </button>
+              <Link
+                to="/admin"
+                onClick={() => setMobileOpen(false)}
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-6 text-xs font-medium tracking-[0.18em] uppercase border border-[#C5A46D]/60 text-[#F4F0E7] hover:bg-[#C5A46D]/15 hover:text-[#C5A46D] transition-colors"
+              >
+                <Shield className="w-3.5 h-3.5 text-[#C5A46D]" />
+                <span>Admin Panel</span>
+              </Link>
               <p className="text-[11px] text-[#E7DFD0]/70 text-center">
                 Uttrayan NH-2, Jealgora, Govindpur, Dhanbad · 8298314705
               </p>
